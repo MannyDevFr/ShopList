@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Lista de compras</value>
+  </data>
+  <data name="Lists" xml:space="preserve">
+    <value>Listas</value>
+  </data>
+  <data name="AddList" xml:space="preserve">
+    <value>Agregar lista</value>
+  </data>
+  <data name="EditList" xml:space="preserve">
+    <value>Editar lista</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>Nombre de la lista</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Artículos</value>
+  </data>
+  <data name="AddItem" xml:space="preserve">
+    <value>Agregar artículo</value>
+  </data>
+  <data name="EditItem" xml:space="preserve">
+    <value>Editar artículo</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Nombre del artículo</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="NoLists" xml:space="preserve">
+    <value>No hay listas. ¡Agrega una!</value>
+  </data>
+  <data name="NoItems" xml:space="preserve">
+    <value>No hay artículos. ¡Agrega uno!</value>
+  </data>
+  <data name="DeleteListConfirm" xml:space="preserve">
+    <value>¿Eliminar esta lista?</value>
+  </data>
+  <data name="DeleteItemConfirm" xml:space="preserve">
+    <value>¿Eliminar este artículo?</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+</root>

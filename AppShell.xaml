@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShopList.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:ShopList.Pages"
+    xmlns:res="clr-namespace:ShopList.Helpers"
+    Title="{x:Static res:LocalizationHelper.AppTitle}"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="{x:Static res:LocalizationHelper.Lists}"
+            Route="Lists">
+            <ShellContent.ContentTemplate>
+                <DataTemplate>
+                    <pages:ListsPage />
+                </DataTemplate>
+            </ShellContent.ContentTemplate>
+        </ShellContent>
+    </TabBar>
+
+</Shell>

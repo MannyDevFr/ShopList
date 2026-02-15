@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShopList.ViewModels"
+             xmlns:res="clr-namespace:ShopList.Helpers"
+             xmlns:models="clr-namespace:ShopList.Models"
+             x:Class="ShopList.Pages.ListDetailPage"
+             x:DataType="vm:ListDetailViewModel">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{x:Static res:LocalizationHelper.AddItem}"
+                     Command="{Binding AddItemCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <Label Grid.Row="0" Text="{Binding List.Name}" FontSize="24" FontAttributes="Bold" Margin="0,0,0,12"/>
+
+        <RefreshView Grid.Row="1" Command="{Binding LoadItemsCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Items}"
+                            SelectionMode="None"
+                            EmptyView="{x:Static res:LocalizationHelper.NoItems}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShoppingListItem">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="{x:Static res:LocalizationHelper.EditItem}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditItemCommand}"
+                                               CommandParameter="{Binding .}"
+                                               BackgroundColor="{StaticResource Primary}"/>
+                                    <SwipeItem Text="{x:Static res:LocalizationHelper.Delete}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteItemCommand}"
+                                               CommandParameter="{Binding .}"
+                                               BackgroundColor="Red"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Frame Padding="12,16" Margin="0,4" HasShadow="False">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleItemCommand}"
+                                                         CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsChecked}"
+                                              VerticalOptions="Center" Margin="0,0,12,0" InputTransparent="True"/>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontSize="16">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                    <Setter Property="TextColor" Value="{StaticResource Gray500}"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}" FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

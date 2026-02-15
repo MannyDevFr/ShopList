@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShopList.ViewModels"
+             xmlns:res="clr-namespace:ShopList.Helpers"
+             xmlns:models="clr-namespace:ShopList.Models"
+             x:Class="ShopList.Pages.ListsPage"
+             x:DataType="vm:ListsViewModel"
+             Title="{x:Static res:LocalizationHelper.Lists}">
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <Button Grid.Row="0" Text="{x:Static res:LocalizationHelper.AddList}"
+                Command="{Binding AddListCommand}"
+                HorizontalOptions="End" Margin="0,0,0,12"/>
+
+        <RefreshView Grid.Row="1" Command="{Binding LoadListsCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Lists}"
+                            SelectionMode="None"
+                            EmptyView="{x:Static res:LocalizationHelper.NoLists}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShoppingList">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="{x:Static res:LocalizationHelper.EditList}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditListCommand}"
+                                               CommandParameter="{Binding .}"
+                                               BackgroundColor="{StaticResource Primary}"/>
+                                    <SwipeItem Text="{x:Static res:LocalizationHelper.Delete}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteListCommand}"
+                                               CommandParameter="{Binding .}"
+                                               BackgroundColor="Red"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Frame Padding="12,16" Margin="0,4" HasShadow="False">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenListCommand}"
+                                                         CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+                                <Label Text="{Binding Name}" FontSize="18"/>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
